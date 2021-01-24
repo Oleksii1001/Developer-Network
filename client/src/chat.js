@@ -6,13 +6,14 @@ import { Link } from "react-router-dom";
 import OnlineUsers from "./onlineusers";
 
 export default function Chat() {
-    // 1. retrieve chat messages from Redux and rendere them
+    // retrieve chat messages from Redux and rendere them
     const chatMessages = useSelector((state) => state && state.messages);
+    console.log("chatoroom chatMessages: ", chatMessages);
 
     const elemRef = useRef(); // for function
     //this.elemRef = React.createRef(); // for Class
-
-    // 2. post new messages
+    let message;
+    // post new message
     const handlekeyDown = (e) => {
         if (e.key === "Enter") {
             e.preventDefault();
@@ -21,7 +22,16 @@ export default function Chat() {
             // socket.emit will send a message to the server
             socket.emit("new chat message", e.target.value);
             e.target.value = "";
+        } else if (e.key) {
+            message = e.target.value + e.key;
+            //e.target.value = "";
         }
+    };
+
+    // post new message
+    const handleClickDown = () => {
+        socket.emit("new chat message", message);
+        //e.target.value = "";
     };
 
     useEffect(() => {
@@ -113,7 +123,7 @@ export default function Chat() {
                             />
                         </div>
                         <div id="chatbuttonWrap">
-                            <button /* onClick={handlekeyDown} */>
+                            <button onClick={handleClickDown}>
                                 Post message in the chat
                             </button>
                         </div>
